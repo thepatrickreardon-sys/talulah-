@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lu's Weekday Plan</title>
+<meta name="claude:search" content="A weekly planner for toddler classes and nature programs on weekday mornings, January through March. Tap options under each weekday to build a week; the chosen plan shows at the top with times, and a Copy button turns it into a message. Also lists every Parent Resource Center winter class open to a two-year-old. Like a fridge calendar or class picker.">
+<style>
+/* VOICE: warm, practical, a fridge-door planner for a dad on leave
+   IDEA: a winter week card pinned to the fridge, picks circled in berry
+   PICTURE: "Our week" list with big hanging times, live from the picks
+   COLOUR+TYPE: evergreen ground, frost white, winterberry accent; Baloo 2 + Nunito Sans
+   LAYOUT: week summary band, then five day columns of option cards, then the PRC table */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1f19);--ink:light-dark(#16241e,#e8f1ec);--soft:light-dark(#5b6b64,#9fb3aa);--ever:#12372a;--frost:light-dark(#eef5f1,#17302a);--line:light-dark(#d6e3dc,#2a4a3f);--berry:#d93a5f;--card:light-dark(#fff,#132a23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2","Nunito Sans",system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft);font-size:12px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--ever);color:#eef5f1}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(20px,4vw,56px);align-items:start}
+.top h1{font-size:clamp(34px,5vw,52px);color:#fff}
+.top p{color:#bcd5ca;max-width:46ch;margin:.8em 0 0}
+.when{display:inline-block;margin-top:14px;padding:6px 12px;border-radius:99px;background:#1d4c3b;color:#e6f5ec;font-weight:700;font-size:14px}
+.sheet{background:#fbfdfb;color:#16241e;border-radius:18px;padding:clamp(16px,2.4vw,26px);box-shadow:0 18px 40px -18px #000a,0 0 0 1px #ffffff22}
+.sheet h2{font-size:24px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sheet h2 small{font:600 13px "Nunito Sans",sans-serif;color:#5b6b64}
+.wk{list-style:none;margin:12px 0 0;padding:0}
+.wk li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px dashed #cfe0d7}
+.wk .d{font:700 22px/1 "Baloo 2",sans-serif;color:var(--berry)}
+.wk .it{display:grid;gap:4px}
+.wk .t{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wk .v{color:#5b6b64;font-size:14px}
+.wk .none{color:#8a9893;font-style:italic}
+.warn{color:#b3261e;font-size:13px;font-weight:700}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--berry);color:#fff;font-weight:700}
+.btn.ghost{background:transparent;color:#12372a;border:2px solid #12372a}
+#msg{font-size:14px;color:#12372a;font-weight:700;align-self:center}
+#txtbox{display:none;width:100%;min-height:180px;margin-top:12px;font:14px/1.5 ui-monospace,monospace;border:1px solid #cfe0d7;border-radius:10px;padding:10px;color:#16241e;background:#fff}
+@media(max-width:800px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band top">
+ <div class="wrap">
+  <div>
+   <h1>Lu's weekday plan</h1>
+   <p>Tap options under each day to build the week. NYBG is set for Wednesday; the rest start with one pick per day and you can swap or add. Copy the plan to send to Elena.</p>
+   <span class="when">Leave ≈ Dec 19 – mid-March · PRC winter session Jan 4 – Mar 20</span>
+  </div>
+  <div class="sheet">
+   <h2>Our week <small id="count"></small></h2>
+   <ul class="wk" id="week"></ul>
+   <div class="acts">
+    <button class="btn" id="copy">Copy plan for Elena</button>
+    <button class="btn ghost" id="reset">Reset picks</button>
+    <span id="msg" aria-live="polite"></span>
+   </div>
+   <textarea id="txtbox" readonly aria-label="Plan text to copy"></textarea>
+  </div>
+ </div>
+</section>
+
+<style>
+.board h2{font-size:clamp(26px,3vw,34px)}
+.board .lede{color:var(--soft);margin:.4em 0 1.2em;max-width:70ch}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.day{background:var(--frost);border-radius:16px;padding:12px}
+.day h3{font-size:22px;margin:2px 4px 10px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;min-height:44px;position:relative}
+.opt[aria-pressed=true]{border-color:var(--berry);box-shadow:0 0 0 2px var(--berry) inset}
+.opt[aria-pressed=true]::after{content:"✓";position:absolute;top:8px;right:10px;color:var(--berry);font-weight:800}
+.opt b{display:block;padding-right:18px;line-height:1.25}
+.opt .t{font-weight:700;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.opt .v,.opt .n{display:block;font-size:13px;color:var(--soft)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;margin-top:5px}
+.tag.ok{background:light-dark(#e2f2e8,#1f4134);color:light-dark(#1d5c3d,#a8e0bf)}
+.tag.q{background:light-dark(#fff1d6,#4a3a17);color:light-dark(#7a5300,#f3d28d)}
+.tag.baby{background:light-dark(#fde4ea,#4a1f2a);color:light-dark(#a3203f,#f6a9bb)}
+@media(max-width:980px){.days{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+</style>
+<section class="band board">
+ <div class="wrap">
+  <h2>Pick from each day</h2>
+  <p class="lede">Green tag = posted for winter 2027. Yellow tag = last season's day and time, confirm before signing up. Drive times are rough guesses from Port Washington.</p>
+  <div class="days" id="days"></div>
+ </div>
+</section>
+
+<style>
+.prc{background:var(--frost)}
+.prc h2{font-size:clamp(26px,3vw,34px)}
+.prc p{color:var(--soft);max-width:70ch}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:700}
+td.tm{white-space:nowrap;font-variant-numeric:tabular-nums}
+.foot{font-size:14px;color:var(--soft);margin-top:14px}
+.foot a{color:var(--berry)}
+</style>
+<section class="band prc">
+ <div class="wrap">
+  <h2>Every PRC winter class Lu can take</h2>
+  <p>Parent Resource Center, 232 Main Street, Port Washington. Winter session Mon Jan 4 – Sat Mar 20, 2027; closed 1/18 and 2/13–2/20. Assumes Lu is 2 and under 3 through the session. Prices aren't posted: call 516-767-3808 or email info@parentresource.org.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Day</th><th>Class</th><th>Time</th><th>Ages</th><th>Note</th></tr></thead><tbody id="prc"></tbody></table></div>
+  <p class="foot">Not listed because Lu is outside the age range or it's members-only: Play Preschool (3–4, drop-off), FAST Sports Mon 9:30 (18–24 mos), Giggles &amp; Wiggles, Busy Babies, Mothers of Infants (0–12 mos, could suit Elena with the baby, Tue 11:30), Stepping Stones and Building Blocks (Stepping Stones families), STEM Lab and Mixed Media Art (5+).<br>Sources: <a href="https://www.parentresource.org/classes">PRC classes</a> · <a href="https://www.nybg.org/education/childrens-education/kids-teens/nature-explorers-program/">NYBG Nature Explorers</a> · <a href="https://alleypond.org/ongoing-early-childhood-programs.html">Alley Pond Toddler Time</a> · <a href="https://www.sandspointpreserveconservancy.org/education/fall26/">Sands Point Preserve</a> · <a href="https://plantingfields.org/happenings/little-learners-2026/">Planting Fields Little Learners</a></p>
+ </div>
+</section>
+
+<script>
+{
+const D=["Mon","Tue","Wed","Thu","Fri"],DL={Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday"};
+const P="PRC, Main St",PD="≈5 min";
+// s/e = minutes from midnight; venue used for travel-buffer check
+const O=[
+{id:"m-lexp",d:"Mon",n:"Little Explorers",v:P,dr:PD,s:630,e:675,a:"18 mos–3",ok:1,note:"Ask where it meets — may be a nature class at Sands Point."},
+{id:"m-fast",d:"Mon",n:"FAST Sports",v:P,dr:PD,s:630,e:675,a:"2–3",ok:1},
+{id:"t-mt",d:"Tue",n:"Music Together",v:P,dr:PD,s:570,e:615,a:"0–5",ok:1,baby:1,note:"Also 10:30 and 11:30. Baby can come too."},
+{id:"t-sens",d:"Tue",n:"Sensory Science (SMLI)",v:P,dr:PD,s:570,e:615,a:"2–3",ok:1},
+{id:"t-dance",d:"Tue",n:"Born to Dance @ Berest",v:P,dr:PD,s:630,e:675,a:"18 mos–3",ok:1},
+{id:"t-apec",d:"Tue",n:"Alley Pond Toddler Time",v:"Alley Pond, Douglaston",dr:"≈20 min",s:555,e:630,a:"2–3",baby:1,note:"Or 11:00–12:15. Nature walk + live animals. Signed up by the month. Under-1 siblings allowed."},
+{id:"w-nybg",d:"Wed",n:"NYBG Nature Explorers",v:"NY Botanical Garden, Bronx",dr:"≈40 min",s:600,e:660,a:"2–3",note:"6 weeks, $195 ($175.50 members). 2027 dates not posted; last winter started late Jan."},
+{id:"w-sands",d:"Wed",n:"Little Nature Explorers",v:"Sands Point Preserve",dr:"≈10 min",s:600,e:645,a:"18–36 mos",note:"Fall times. Winter session not posted yet."},
+{id:"w-csh",d:"Wed",n:"Pollywog Adventures",v:"Cold Spring Harbor Fish Hatchery",dr:"≈25 min",s:600,e:660,a:"under 4",note:"Drop-in, $20 child + adult. Turtles, salamanders."},
+{id:"w-move",d:"Wed",n:"Move & Groove",v:P,dr:PD,s:570,e:615,a:"15–36 mos",ok:1},
+{id:"w-talk",d:"Wed",n:"Talking Toddlers",v:P,dr:PD,s:570,e:615,a:"1–3",ok:1},
+{id:"w-messy",d:"Wed",n:"Messy Art",v:P,dr:PD,s:630,e:675,a:"18 mos–3",ok:1},
+{id:"w-kick",d:"Wed",n:"Jr. Kickers (Dutch Pro Soccer)",v:P,dr:PD,s:630,e:675,a:"18 mos–3",ok:1},
+{id:"w-open",d:"Wed",n:"PRC Open Play",v:P,dr:PD,s:900,e:1020,a:"all",ok:1,note:"Afternoon, works after NYBG."},
+{id:"h-apec",d:"Thu",n:"Alley Pond Toddler Time",v:"Alley Pond, Douglaston",dr:"≈20 min",s:555,e:630,a:"2–3",baby:1,note:"Or 11:00–12:15. Same lesson as Tuesday — pick one day."},
+{id:"h-csh",d:"Thu",n:"Pollywog Adventures",v:"Cold Spring Harbor Fish Hatchery",dr:"≈25 min",s:600,e:660,a:"under 4",note:"Drop-in, $20 child + adult."},
+{id:"h-open",d:"Thu",n:"PRC Open Play",v:P,dr:PD,s:840,e:960,a:"all",ok:1},
+{id:"f-span",d:"Fri",n:"Spanish for Tots",v:P,dr:PD,s:570,e:615,a:"18 mos–3",ok:1},
+{id:"f-fast",d:"Fri",n:"FAST Sports",v:P,dr:PD,s:630,e:675,a:"18–36 mos",ok:1},
+{id:"f-pf",d:"Fri",n:"Planting Fields Little Learners",v:"Planting Fields, Oyster Bay",dr:"≈25 min",s:600,e:660,a:"2–5",note:"Every other Friday, $15/child, register per class — they sell out."}
+];
+const DEF=["m-lexp","t-mt","w-nybg","h-apec","f-span"];
+const KEY="lu-week-picks-v1";
+let pick;
+try{pick=new Set(JSON.parse(localStorage.getItem(KEY))||DEF)}catch(e){pick=new Set(DEF)}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...pick]))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tm=m=>{let h=Math.floor(m/60),mm=m%60,ap=h>=12?"pm":"am";h=h%12||12;return h+":"+String(mm).padStart(2,"0")+ap};
+const range=o=>tm(o.s)+"–"+tm(o.e);
+const daysEl=document.getElementById("days"),weekEl=document.getElementById("week");
+function clashes(list){
+ const bad=new Set();
+ for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){
+  const a=list[i],b=list[j],buf=a.v===b.v?0:30;
+  if(a.s<b.e+buf&&b.s<a.e+buf){bad.add(a.id);bad.add(b.id)}
+ }
+ return bad;
+}
+function render(){
+ daysEl.innerHTML=D.map(d=>`<div class="day"><h3>${DL[d]}</h3>${O.filter(o=>o.d===d).map(o=>`<button class="opt" data-id="${o.id}" aria-pressed="${pick.has(o.id)}"><b>${esc(o.n)}</b><span class="t">${range(o)}</span> · <span class="t">ages ${esc(o.a)}</span><span class="v">${esc(o.v)} · ${esc(o.dr)}</span>${o.note?`<span class="n">${esc(o.note)}</span>`:""}<span class="tag ${o.ok?"ok":"q"}">${o.ok?"Winter 2027 posted":"Confirm dates"}</span>${o.baby?` <span class="tag baby">Baby can come</span>`:""}</button>`).join("")}</div>`).join("");
+ let n=0;
+ weekEl.innerHTML=D.map(d=>{
+  const l=O.filter(o=>o.d===d&&pick.has(o.id)).sort((a,b)=>a.s-b.s);n+=l.length;
+  const bad=clashes(l);
+  return `<li><span class="d">${d}</span><div class="it">${l.length?l.map(o=>`<div><span class="t">${range(o)}</span> ${esc(o.n)}<div class="v">${esc(o.v)}</div>${bad.has(o.id)?`<div class="warn">Too close to another pick this day</div>`:""}</div>`).join(""):`<span class="none">Free day</span>`}</div></li>`}).join("");
+ document.getElementById("count").textContent=n+" pick"+(n===1?"":"s");
+}
+function planText(){
+ const lines=["Lu's weekday plan (Jan–Mar)",""];
+ for(const d of D){
+  const l=O.filter(o=>o.d===d&&pick.has(o.id)).sort((a,b)=>a.s-b.s);
+  lines.push(DL[d]+": "+(l.length?l.map(o=>`${o.n}, ${range(o)} @ ${o.v}`).join("; "):"free day"));
+ }
+ lines.push("","PRC = Parent Resource Center on Main St. Winter session Jan 4 – Mar 20 (closed 1/18, 2/13–2/20).");
+ const q=O.filter(o=>pick.has(o.id)&&!o.ok);
+ if(q.length)lines.push("Still need to confirm winter dates: "+q.map(o=>o.n).join(", ")+".");
+ return lines.join("\n");
+}
+daysEl.addEventListener("click",e=>{
+ const b=e.target.closest(".opt");if(!b)return;
+ const id=b.dataset.id;pick.has(id)?pick.delete(id):pick.add(id);save();render();
+});
+document.getElementById("reset").addEventListener("click",()=>{pick=new Set(DEF);save();render();msg("Back to the starting plan.")});
+const tb=document.getElementById("txtbox");
+function msg(t){document.getElementById("msg").textContent=t}
+document.getElementById("copy").addEventListener("click",async()=>{
+ const t=planText();tb.value=t;
+ try{await navigator.clipboard.writeText(t);msg("Copied — paste it into a text to Elena.");tb.style.display="none"}
+ catch(e){tb.style.display="block";tb.select();msg("Select the text below and copy it.")}
+});
+document.getElementById("prc").innerHTML=O.filter(o=>o.v===P).map(o=>`<tr><td>${DL[o.d]}</td><td>${esc(o.n)}</td><td class="tm">${o.id==="t-mt"?"9:30, 10:30 or 11:30am":range(o)}</td><td class="tm">${esc(o.a)}</td><td>${esc(o.note||"")}</td></tr>`).join("");
+render();
+}
+</script>
+</body>
+</html>
