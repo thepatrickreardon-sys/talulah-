@@ -34,5 +34,9 @@ Which calendars: by default "Reardon Box Family Compound, Talulah Time, Work,
 Home, Fun, Family". To change it, add a repository **variable** (same page,
 Variables tab) called `ICLOUD_CALENDARS` with a comma-separated list.
 
+The First 40 Days helper schedule is copied in too, labelled "First 40 Days"
+(from its public calendar feed). To change or add feeds, set a variable
+`EXTRA_ICS` as `Label|https://…ics`, comma-separated.
+
 GitHub pauses scheduled jobs in a public repo after 60 days with no commits
 and emails you first; re-enable it from the Actions tab with one click.
