@@ -1,0 +1,37 @@
+name: iCloud → Google calendar mirror
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: icloud-mirror
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: icloud-mirror/requirements.txt
+      - run: pip install -r icloud-mirror/requirements.txt
+      - run: python icloud-mirror/sync.py
+        env:
+          ICLOUD_USER: ${{ secrets.ICLOUD_USER }}
+          ICLOUD_APP_PASSWORD: ${{ secrets.ICLOUD_APP_PASSWORD }}
+          ICLOUD_USER_2: ${{ secrets.ICLOUD_USER_2 }}
+          ICLOUD_APP_PASSWORD_2: ${{ secrets.ICLOUD_APP_PASSWORD_2 }}
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          GOOGLE_CALENDAR_ID: ${{ secrets.GOOGLE_CALENDAR_ID }}
+          ICLOUD_CALENDARS: ${{ vars.ICLOUD_CALENDARS }}
+          ICLOUD_CALENDARS_2: ${{ vars.ICLOUD_CALENDARS_2 }}
+          ICLOUD_LABEL_2: ${{ vars.ICLOUD_LABEL_2 }}

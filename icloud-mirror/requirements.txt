@@ -1,0 +1,5 @@
+caldav==1.4.0
+icalendar==6.1.0
+recurring-ical-events==3.3.3
+google-api-python-client==2.151.0
+google-auth==2.36.0
