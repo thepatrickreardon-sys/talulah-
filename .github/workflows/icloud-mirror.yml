@@ -35,3 +35,4 @@ jobs:
           ICLOUD_CALENDARS: ${{ vars.ICLOUD_CALENDARS }}
           ICLOUD_CALENDARS_2: ${{ vars.ICLOUD_CALENDARS_2 }}
           ICLOUD_LABEL_2: ${{ vars.ICLOUD_LABEL_2 }}
+          EXTRA_ICS: ${{ vars.EXTRA_ICS }}

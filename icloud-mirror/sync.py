@@ -19,6 +19,7 @@ from zoneinfo import ZoneInfo
 TZ = ZoneInfo(os.environ.get("TZ_NAME") or "America/New_York")
 PAST_DAYS, FUTURE_DAYS = 2, 120
 DEFAULT_CALS = "Reardon Box Family Compound, Talulah Time, Work, Home, Fun, Family"
+DEFAULT_FEEDS = "First 40 Days|https://thepatrickreardon-sys.github.io/Thefirst40days/feed/aR5SXx0iAMyxzaGMWc4VX44y.ics"
 
 
 def norm(s):
@@ -114,6 +115,24 @@ def icloud_account(user, password, wanted, label_prefix, start, end):
     return events, used
 
 
+def feed_events(spec, start, end):
+    """Public .ics feeds, as 'Label|https://...' separated by commas."""
+    import urllib.request
+    out, used = [], 0
+    for item in [x.strip() for x in spec.split(",") if x.strip()]:
+        label, _, url = item.partition("|")
+        if not url.startswith("https://"):
+            continue
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "home-base-mirror"})
+            data = urllib.request.urlopen(req, timeout=30).read()
+            out += expand_ics(data, label.strip() or "Feed", start, end)
+            used += 1
+        except Exception as ex:
+            print(f"skipped one feed ({type(ex).__name__})")
+    return out, used
+
+
 def google_service():
     from google.oauth2 import service_account
     from googleapiclient.discovery import build
@@ -188,6 +207,10 @@ def main():
         cal_count += used
         for k, b in evs:
             wanted[k] = b
+    fevs, fused = feed_events(os.environ.get("EXTRA_ICS") or DEFAULT_FEEDS, start, end)
+    cal_count += fused
+    for k, b in fevs:
+        wanted[k] = b
     if cal_count == 0:
         print("No matching iCloud calendars found — check ICLOUD_CALENDARS. Nothing changed.")
         return 1
