@@ -224,6 +224,7 @@ const whoName=id=>{const w=who[id];if(!w)return "";return w.p==="Other"?(w.t||""
 try{pick=new Set(JSON.parse(localStorage.getItem(KEY))||DEF)}catch(e){pick=new Set(DEF)}
 O.filter(o=>o.fixed).forEach(o=>pick.add(o.id));
 if(!who["t-moi"])who["t-moi"]={p:"Elena",t:""};
+[["m-fast","Papa"],["t-mt","Papa"],["f-span","Abba"]].forEach(([id,p])=>{if(!who[id])who[id]={p,t:""}});
 try{day=localStorage.getItem(KEY+"-day")||"Mon"}catch(e){}
 if(!D.includes(day))day="Mon";
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...pick]));localStorage.setItem(KEY+"-day",day);localStorage.setItem(WKEY,JSON.stringify(who))}catch(e){}};
