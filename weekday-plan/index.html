@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lu's Weekday Plan</title>
+<title>Lu&#39;s Weekday Plan</title>
 <meta name="claude:search" content="A playful weekly planner for toddler classes and nature outings on weekday mornings, January through March. Pick a day tab, tap colourful activity cards to add them, choose which family member takes her, and a sticker-chart card at the top shows the week; a Copy button turns it into a message. Also lists every Parent Resource Center winter class open to a two-year-old and a table of other nearby programs. Like a kids' app class picker or fridge calendar.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
@@ -125,6 +125,7 @@ button{font:inherit;cursor:pointer;color:inherit}:focus-visible{outline:3px soli
 .who input{margin-top:10px;width:100%;min-height:44px;font:16px Nunito,sans-serif;border:2px solid var(--line);border-radius:14px;padding:0 14px;background:var(--bg);color:var(--ink)}
 .who input:focus{outline:none;border-color:var(--c)}
 @media(max-width:420px){.who{margin-left:0}}
+.dts{font-size:12px;color:var(--soft);font-weight:700;margin:2px 0 0 34px}
 .by{font-size:12px;font-weight:800;border-radius:99px;padding:1px 9px;background:#eef2ff;color:#3a4690;white-space:nowrap}
 @keyframes pop{50%{transform:scale(1.35)}}
 </style>
@@ -161,7 +162,7 @@ td .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-rig
   <p class="lede" id="ledeP">Parent Resource Center, 232 Main Street, Port Washington. Winter session Mon Jan 4 – Sat Mar 20, 2027; closed 1/18 and 2/13–2/20. Assumes Lu stays under 3 through the session. Prices aren't posted: call 516-767-3808 or email info@parentresource.org.</p>
   <p class="lede" id="ledeO" hidden>Everything outside the PRC, nearest first. Most times are from last season, so confirm before signing up.</p>
   <div class="scroll"><table class="stack" id="tbl"></table></div>
-  <p class="foot">Not on the PRC list because of age or membership: Play Preschool (3–4, drop-off), FAST Sports Mon 9:30 (18–24 mos), Giggles &amp; Wiggles, Busy Babies, Mothers of Infants (0–12 mos — could suit Elena with the baby, Tue 11:30), Stepping Stones and Building Blocks (Stepping Stones families), STEM Lab and Mixed Media Art (5+).<br><br>Sources: <a href="https://www.parentresource.org/classes">PRC classes</a> · <a href="https://www.nybg.org/education/childrens-education/kids-teens/nature-explorers-program/">NYBG Nature Explorers</a> · <a href="https://alleypond.org/ongoing-early-childhood-programs.html">Alley Pond</a> · <a href="https://www.sandspointpreserveconservancy.org/education/fall26/">Sands Point Preserve</a> · <a href="https://plantingfields.org/happenings/little-learners-2026/">Planting Fields</a> · <a href="https://pwpl.org/children">Port Washington Library</a> · <a href="https://www.licm.org/visit/">LICM</a> · <a href="https://www.oldwestburygardens.org/">Old Westbury Gardens</a></p>
+  <p class="foot">Not on the PRC list because of age or membership: Play Preschool (3–4, drop-off), FAST Sports Mon 9:30 (18–24 mos), Giggles &amp; Wiggles, Busy Babies, Stepping Stones and Building Blocks (Stepping Stones families), STEM Lab and Mixed Media Art (5+).<br><br>Sources: <a href="https://www.parentresource.org/classes">PRC classes</a> · <a href="https://www.nybg.org/education/childrens-education/kids-teens/nature-explorers-program/">NYBG Nature Explorers</a> · <a href="https://alleypond.org/ongoing-early-childhood-programs.html">Alley Pond</a> · <a href="https://www.sandspointpreserveconservancy.org/education/fall26/">Sands Point Preserve</a> · <a href="https://plantingfields.org/happenings/little-learners-2026/">Planting Fields</a> · <a href="https://pwpl.org/children">Port Washington Library</a> · <a href="https://www.licm.org/visit/">LICM</a> · <a href="https://www.oldwestburygardens.org/">Old Westbury Gardens</a></p>
  </div>
 </section>
 
@@ -183,12 +184,13 @@ const CC={nat:"var(--nat)",mus:"var(--mus)",art:"var(--art)",spo:"var(--spo)",st
 const P="PRC, Main St",PD="≈5 min";
 const O=[
 {id:"m-lexp",d:"Mon",k:"nat",n:"Little Explorers",v:P,dr:PD,s:630,e:675,a:"18 mos–3",ok:1,note:"Ask where it meets — may be a nature class at Sands Point."},
-{id:"m-fast",d:"Mon",k:"spo",n:"FAST Sports",v:P,dr:PD,s:630,e:675,a:"2–3",ok:1},
+{id:"m-fast",d:"Mon",k:"spo",n:"FAST Sports",v:P,dr:PD,s:630,e:675,a:"2–3",ok:1,note:"Lu's class. Every Monday 10:30–11:15."},
 {id:"m-lib",d:"Mon",k:"sto",n:"A Time for Kids",v:"Port Washington Library",dr:"≈5 min",s:645,e:690,a:"18 mos–5",c:"Free",note:"Music, movement, circle time. Last winter's time — check pwpl.org."},
-{id:"t-mt",d:"Tue",k:"mus",n:"Music Together",v:P,dr:PD,s:570,e:615,a:"0–5",ok:1,baby:1,note:"Also 10:30 and 11:30. Baby can come too."},
+{id:"t-mt",d:"Tue",k:"mus",n:"Music Together",v:P,dr:PD,s:690,e:735,a:"0–5",ok:1,baby:1,note:"Lu's class is the 11:30 section (also runs 9:30 and 10:30). Same time as Elena's Mothers of Infants, so someone other than Elena takes Lu."},
 {id:"t-sens",d:"Tue",k:"pla",n:"Sensory Science (SMLI)",v:P,dr:PD,s:570,e:615,a:"2–3",ok:1},
 {id:"t-dance",d:"Tue",k:"mus",n:"Born to Dance @ Berest",v:P,dr:PD,s:630,e:675,a:"18 mos–3",ok:1},
 {id:"t-apec",d:"Tue",k:"nat",n:"Alley Pond Toddler Time",v:"Alley Pond, Douglaston",dr:"≈20 min",s:555,e:630,a:"2–3",c:"Monthly signup",baby:1,note:"Or 11:00–12:15. Nature walk + live animals. Under-1 siblings allowed."},
+{id:"t-moi",d:"Tue",k:"sto",n:"Mothers of Infants (Elena + baby)",v:P,dr:PD,s:690,e:750,a:"0–12 mos",ok:1,fixed:1,baby:1,note:"Elena's class with the new baby, 11:30. Lu doesn't go — she's at Music Together down the hall with someone else."},
 {id:"w-nybg",d:"Wed",k:"nat",n:"NYBG Nature Explorers",v:"NY Botanical Garden, Bronx",dr:"≈40 min",s:600,e:660,a:"2–3",c:"$195 / $175.50 members (6 wks)",note:"2027 dates not posted. A past winter Wednesday section ran Jan 31 – Mar 7."},
 {id:"w-sands",d:"Wed",k:"nat",n:"Little Nature Explorers",v:"Sands Point Preserve",dr:"≈10 min",s:600,e:645,a:"18–36 mos",c:"Not listed",note:"Fall times. Winter session not posted yet."},
 {id:"w-csh",d:"Wed",k:"nat",n:"Pollywog Adventures",v:"Cold Spring Harbor Fish Hatchery",dr:"≈25 min",s:600,e:660,a:"under 4",c:"$20 child + adult",note:"Drop-in. Turtles, salamanders."},
@@ -201,7 +203,7 @@ const O=[
 {id:"h-csh",d:"Thu",k:"nat",n:"Pollywog Adventures",v:"Cold Spring Harbor Fish Hatchery",dr:"≈25 min",s:600,e:660,a:"under 4",c:"$20 child + adult",note:"Drop-in."},
 {id:"h-lib",d:"Thu",k:"sto",n:"1-2-3 Play with Me",v:"Port Washington Library",dr:"≈5 min",s:630,e:675,a:"18 mos–5",c:"Free",note:"Last winter's time. Check pwpl.org for 2027."},
 {id:"h-open",d:"Thu",k:"pla",n:"PRC Open Play",v:P,dr:PD,s:840,e:960,a:"all",ok:1},
-{id:"f-span",d:"Fri",k:"sto",n:"Spanish for Tots",v:P,dr:PD,s:570,e:615,a:"18 mos–3",ok:1},
+{id:"f-span",d:"Fri",k:"sto",n:"Spanish for Tots",v:P,dr:PD,s:570,e:615,a:"18 mos–3",ok:1,note:"Lu's class. Every Friday 9:30–10:15."},
 {id:"f-fast",d:"Fri",k:"spo",n:"FAST Sports",v:P,dr:PD,s:630,e:675,a:"18–36 mos",ok:1},
 {id:"f-lib",d:"Fri",k:"sto",n:"Ready, Set, Story Time",v:"Port Washington Library",dr:"≈5 min",s:570,e:600,a:"birth–5",c:"Free, no signup",baby:1,note:"Last winter's time. Check pwpl.org for 2027."},
 {id:"f-pf",d:"Fri",k:"nat",n:"Planting Fields Little Learners",v:"Planting Fields, Oyster Bay",dr:"≈25 min",s:600,e:660,a:"2–5",c:"$15 per child",note:"Every other Friday. Last winter: 1/2, 1/16, 1/30, 2/13, 3/13. Sells out — book early. One adult per child."},
@@ -210,22 +212,27 @@ const O=[
 {id:"a-owg",d:"Any",k:"nat",n:"Old Westbury Gardens Tiny Gardeners",v:"Old Westbury",dr:"≈20 min",s:630,e:690,a:"2–3",c:"$145 (20% off members)",note:"Multi-week series, usually spring and fall — may start after leave ends. Sells out."}
 ];
 O.forEach(o=>{if(o.v===P&&!o.c)o.c="Ask PRC"});
-const DEF=["m-lexp","t-mt","w-nybg","h-apec","f-span"];
-const KEY="lu-week-picks-v1";
+const DEF=["m-fast","t-mt","t-moi","f-span"];
+const KEY="lu-week-picks-v2",WKEY="lu-week-picks-v1-who";
+// PRC winter 2027 session: Jan 4 – Mar 20; closed 1/18 and 2/13–2/20
+const DATES={Mon:["1/4","1/11","1/25","2/1","2/8","2/22","3/1","3/8","3/15"],Tue:["1/5","1/12","1/19","1/26","2/2","2/9","2/23","3/2","3/9","3/16"],Fri:["1/8","1/15","1/22","1/29","2/5","2/12","2/26","3/5","3/12","3/19"]};
+const dates=o=>o.v===P&&DATES[o.d]?DATES[o.d]:null;
 let pick,day="Mon",who={};
 const PEOPLE=["Elena","Patrick","Papa","Grandma","Abba","Other"];
-try{who=JSON.parse(localStorage.getItem(KEY+"-who"))||{}}catch(e){who={}}
+try{who=JSON.parse(localStorage.getItem(WKEY))||{}}catch(e){who={}}
 const whoName=id=>{const w=who[id];if(!w)return "";return w.p==="Other"?(w.t||"").trim():w.p};
 try{pick=new Set(JSON.parse(localStorage.getItem(KEY))||DEF)}catch(e){pick=new Set(DEF)}
+O.filter(o=>o.fixed).forEach(o=>pick.add(o.id));
+if(!who["t-moi"])who["t-moi"]={p:"Elena",t:""};
 try{day=localStorage.getItem(KEY+"-day")||"Mon"}catch(e){}
 if(!D.includes(day))day="Mon";
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...pick]));localStorage.setItem(KEY+"-day",day);localStorage.setItem(KEY+"-who",JSON.stringify(who))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...pick]));localStorage.setItem(KEY+"-day",day);localStorage.setItem(WKEY,JSON.stringify(who))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tm=m=>{let h=Math.floor(m/60),mm=m%60,ap=h>=12?"pm":"am";h=h%12||12;return h+(mm?":"+String(mm).padStart(2,"0"):"")+ap};
 const range=o=>o.d==="Any"?"any weekday":tm(o.s)+"–"+tm(o.e);
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 const $=id=>document.getElementById(id);
-function clashes(l){const b=new Set();for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++){const a=l[i],c=l[j],buf=a.v===c.v?0:30;if(a.s<c.e+buf&&c.s<a.e+buf){b.add(a.id);b.add(c.id)}}return b}
+function clashes(l){const b=new Set();l=l.filter(o=>!o.fixed);for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++){const a=l[i],c=l[j],buf=a.v===c.v?0:30;if(a.s<c.e+buf&&c.s<a.e+buf){b.add(a.id);b.add(c.id)}}return b}
 const picked=d=>O.filter(o=>o.d===d&&pick.has(o.id)).sort((a,b)=>a.s-b.s);
 function renderTabs(){
  $("tabs").innerHTML=D.map(d=>{const n=picked(d).length,on=d===day;return `<button class="tab" role="tab" data-d="${d}" aria-selected="${on}" style="${on?`background:${DC[d]};box-shadow:0 4px 0 color-mix(in srgb,${DC[d]} 70%,#000)`:""}">${d==="Any"?"Any day":d}<span class="n">${n}</span></button>`}).join("");
@@ -233,13 +240,14 @@ function renderTabs(){
 function whoRow(o){const w=who[o.id]||{};return `<div class="who"><span>Who's taking her?</span><div class="wc">${PEOPLE.map(p=>`<button data-p="${p}" aria-pressed="${w.p===p}">${p}</button>`).join("")}</div>${w.p==="Other"?`<input type="text" placeholder="Type a name" value="${esc(w.t||"")}" aria-label="Other person's name">`:""}</div>`}
 function renderCards(){
  $("dayTitle").textContent=day==="Any"?"Any day — just go":DL[day];
- $("cards").innerHTML=O.filter(o=>o.d===day).map(o=>{const on=pick.has(o.id);return `<div class="opt${on?" on":""}" data-id="${o.id}" style="--c:${CC[o.k]}"><button class="tog" aria-pressed="${on}"><span class="ico">${svg(o.k)}</span><span><h3>${esc(o.n)}</h3><span class="meta"><span class="chip">${range(o)}</span><span class="chip">ages ${esc(o.a)}</span>${o.c?`<span class="chip">${esc(o.c)}</span>`:""}</span><span class="v">${esc(o.v)} · ${esc(o.dr)}</span>${o.note?`<span class="n2">${esc(o.note)}</span>`:""}<span class="tags"><span class="tag ${o.ok?"ok":"q"}">${o.ok?"Winter 2027 posted":"Confirm dates"}</span>${o.baby?`<span class="tag baby">Baby can come</span>`:""}</span></span><span class="add" aria-hidden="true">${on?"✓":"+"}</span></button>${on?whoRow(o):""}</div>`}).join("");
+ $("cards").innerHTML=O.filter(o=>o.d===day).map(o=>{const on=pick.has(o.id);return `<div class="opt${on?" on":""}" data-id="${o.id}" style="--c:${CC[o.k]}"><button class="tog" aria-pressed="${on}"><span class="ico">${svg(o.k)}</span><span><h3>${esc(o.n)}</h3><span class="meta"><span class="chip">${range(o)}</span><span class="chip">ages ${esc(o.a)}</span>${o.c?`<span class="chip">${esc(o.c)}</span>`:""}</span><span class="v">${esc(o.v)} · ${esc(o.dr)}</span>${o.note?`<span class="n2">${esc(o.note)}</span>`:""}<span class="tags"><span class="tag ${o.ok?"ok":"q"}">${o.ok?"Winter 2027 posted":"Confirm dates"}</span>${o.fixed?`<span class="tag baby">Elena + baby · every Tuesday</span>`:o.baby?`<span class="tag baby">Baby can come</span>`:""}</span></span><span class="add" aria-hidden="true">${on?"✓":"+"}</span></button>${on?whoRow(o):""}</div>`}).join("");
 }
+const elenaBusy=o=>!o.fixed&&whoName(o.id)==="Elena"&&O.some(f=>f.fixed&&pick.has(f.id)&&f.d===o.d&&o.s<f.e&&f.s<o.e);
 function renderWeek(){
  let n=0;
  $("week").innerHTML=D.filter(d=>d!=="Any"||picked("Any").length).map(d=>{
   const l=picked(d);n+=l.length;const bad=d==="Any"?new Set():clashes(l);
-  return `<li><span class="dchip" style="background:${DC[d]}">${d==="Any"?"Any":d}</span><div class="it">${l.length?l.map(o=>`<div><div class="st"><i style="background:${CC[o.k]}">${svg(o.k)}</i><b>${esc(o.n)}</b><span class="t">${range(o)}</span>${whoName(o.id)?`<span class="by">with ${esc(whoName(o.id))}</span>`:""}</div>${bad.has(o.id)?`<div class="warn">Too close to another pick this day</div>`:""}</div>`).join(""):`<span class="free">Free day</span>`}</div></li>`}).join("");
+  return `<li><span class="dchip" style="background:${DC[d]}">${d==="Any"?"Any":d}</span><div class="it">${l.length?l.map(o=>`<div><div class="st"><i style="background:${CC[o.k]}">${svg(o.k)}</i><b>${esc(o.n)}</b><span class="t">${range(o)}</span>${whoName(o.id)?`<span class="by">with ${esc(whoName(o.id))}</span>`:""}</div>${bad.has(o.id)?`<div class="warn">Too close to another pick this day</div>`:""}${elenaBusy(o)?`<div class="warn">Elena is at Mothers of Infants then — pick someone else</div>`:""}${dates(o)&&!o.fixed?`<div class="dts">${dates(o).length} classes: ${dates(o).join(", ")}</div>`:""}</div>`).join(""):`<span class="free">Free day</span>`}</div></li>`}).join("");
  $("count").textContent=n+" activit"+(n===1?"y":"ies");
 }
 function render(){renderTabs();renderCards();renderWeek()}
@@ -247,7 +255,8 @@ function planText(){
  const lines=["Lu's weekday plan (Jan–Mar)",""];
  for(const d of D){const l=picked(d);
   if(d==="Any"){if(l.length)lines.push("Any day: "+l.map(o=>`${o.n} (${o.v})${whoName(o.id)?" — "+whoName(o.id):""}`).join("; "));continue}
-  lines.push(DL[d]+": "+(l.length?l.map(o=>`${o.n}, ${range(o)} @ ${o.v}${whoName(o.id)?" — "+whoName(o.id)+" taking her":""}`).join("; "):"free day"));}
+  lines.push(DL[d]+": "+(l.length?l.map(o=>`${o.n}, ${range(o)} @ ${o.v}${o.fixed?" — Elena with the baby (Lu needs someone else)":whoName(o.id)?" — "+whoName(o.id)+" taking her":""}`).join("; "):"free day"));
+  const dl=l.filter(o=>!o.fixed&&dates(o));if(dl.length)lines.push("   Dates: "+DATES[d].join(", "));}
  lines.push("","PRC = Parent Resource Center on Main St. Winter session Jan 4 – Mar 20 (closed 1/18, 2/13–2/20).");
  const nw=O.filter(o=>pick.has(o.id)&&!whoName(o.id));if(nw.length)lines.push("Still need someone to take her to: "+nw.map(o=>o.n).join(", ")+".");
  const q=O.filter(o=>pick.has(o.id)&&!o.ok);if(q.length)lines.push("Still need to confirm dates: "+q.map(o=>o.n).join(", ")+".");
@@ -260,6 +269,7 @@ $("cards").addEventListener("click",e=>{const card=e.target.closest(".opt");if(!
  const pb=e.target.closest(".wc button");
  if(pb){const p=pb.dataset.p,cur=who[id];if(cur&&cur.p===p)delete who[id];else who[id]={p,t:p==="Other"?(cur&&cur.t)||"":""};save();renderCards();renderWeek();if(p==="Other"&&who[id]){const i=$("cards").querySelector(`[data-id="${id}"] input`);i&&i.focus()}return}
  if(!e.target.closest(".tog"))return;
+ if(O.find(o=>o.id===id).fixed){msg("Elena's class stays on the plan");return}
  pick.has(id)?pick.delete(id):pick.add(id);save();renderTabs();renderCards();renderWeek();$("cards").querySelector(`[data-id="${id}"] .tog`).focus()});
 $("cards").addEventListener("input",e=>{const i=e.target.closest(".who input");if(!i)return;const id=i.closest(".opt").dataset.id;who[id]={p:"Other",t:i.value};save();renderWeek()});
 $("reset").addEventListener("click",()=>{pick=new Set(DEF);save();render();msg("Back to the starting plan")});
@@ -270,7 +280,7 @@ function table(which){
  $("segP").setAttribute("aria-selected",which==="P");$("segO").setAttribute("aria-selected",which==="O");
  $("ledeP").hidden=which!=="P";$("ledeO").hidden=which!=="O";
  const dot=o=>`<span class="dot" style="background:${CC[o.k]}"></span>`;
- if(which==="P")$("tbl").innerHTML=`<thead><tr><th>Day</th><th>Class</th><th>Time</th><th>Ages</th><th>Note</th></tr></thead><tbody>`+O.filter(o=>o.v===P).map(o=>`<tr><td>${DL[o.d]}</td><td>${dot(o)}${esc(o.n)}</td><td class="tm">${o.id==="t-mt"?"9:30, 10:30 or 11:30am":range(o)}</td><td class="tm">${esc(o.a)}</td><td>${esc(o.note||"")}</td></tr>`).join("")+"</tbody>";
+ if(which==="P")$("tbl").innerHTML=`<thead><tr><th>Day</th><th>Class</th><th>Time</th><th>Ages</th><th>Note</th></tr></thead><tbody>`+O.filter(o=>o.v===P).map(o=>`<tr><td>${DL[o.d]}</td><td>${dot(o)}${esc(o.n)}</td><td class="tm">${o.id==="t-mt"?"11:30am–12:15pm (Lu)<br>also 9:30, 10:30":range(o)}</td><td class="tm">${esc(o.a)}</td><td>${esc(o.note||"")}</td></tr>`).join("")+"</tbody>";
  else $("tbl").innerHTML=`<thead><tr><th>Place</th><th>Program</th><th>When</th><th>Ages</th><th>Cost</th><th>Drive</th><th>Note</th></tr></thead><tbody>`+O.filter(o=>o.v!==P).sort((a,b)=>mins(a)-mins(b)||D.indexOf(a.d)-D.indexOf(b.d)).map(o=>`<tr><td>${esc(o.v)}</td><td>${dot(o)}${esc(o.n)}</td><td class="tm">${o.d==="Any"?"Any day":o.d+" "+range(o)}</td><td class="tm">${esc(o.a)}</td><td>${esc(o.c||"")}</td><td class="tm">${esc(o.dr)}</td><td>${esc(o.note||"")}</td></tr>`).join("")+"</tbody>";
 }
 $("segP").addEventListener("click",()=>table("P"));$("segO").addEventListener("click",()=>table("O"));
